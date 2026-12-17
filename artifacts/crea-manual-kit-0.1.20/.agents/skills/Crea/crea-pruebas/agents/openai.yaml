@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pruebas Crea"
+  short_description: "Selecciona pruebas y verifica evidencia por impacto"
+  default_prompt: "Usa $crea-pruebas para verificar el plan local y el gate. Conserva recibos solo del mismo plan con entradas, configuración, entorno y vigencia válidos. No repitas suites por enlaces corregidos o derivados previstos."

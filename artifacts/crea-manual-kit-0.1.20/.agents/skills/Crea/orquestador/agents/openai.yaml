@@ -1,0 +1,6 @@
+interface:
+  display_name: "Crea — Orquestador de HU"
+  short_description: "Coordina Planner, Developer, Tester y Reviewer con OpenSpec"
+  default_prompt: "Usa $crea-orquestador y docs/prompts-desarrollador.md para iniciar o reanudar esta historia. Comprueba base, sesión y evidencia. Respeta Apply, autorización de producto, validación DEV del SHA y autorización de cierre de setup."
+policy:
+  allow_implicit_invocation: true

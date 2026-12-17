@@ -1,0 +1,22 @@
+# Fijar los bytes de los archivos del kit para reproducir el manifiesto en Windows y Linux.
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/AGENTS.md text eol=lf
+/.codex/**/*.toml text eol=lf
+/docs/**/*.md text eol=lf
+/docs/**/*.json text eol=lf
+/docs/**/*.yml text eol=lf
+/tests/crea/**/*.py text eol=lf
+/openspec/config.yaml text eol=lf
+/requirements-*.txt text eol=lf
+/README.md -text
+/LEEME-CREA.md text eol=lf
+/Prompt_configurar-kit-proyecto.txt text eol=lf
+# Preservar bytes de la distribución Crea y del lock Databricks en Windows.
+/.agents/skills/** -text
+/docs/licencias/** -text
+/docs/**/*.schema.json -text
+/resources/databricks-aitools/** -text
+/scripts/crea/** -text
+/kit-manifest.json -text
+/kit-composition.json -text

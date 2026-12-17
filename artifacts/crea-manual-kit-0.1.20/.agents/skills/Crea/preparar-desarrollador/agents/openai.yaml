@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crea — Preparar desarrollador"
+  short_description: "Verifica el entorno personal y la identidad de cada desarrollador"
+  default_prompt: "Usa $crea-preparar-desarrollador con las etapas 1 y 2 de docs/prompts-desarrollador.md. Inspecciona primero sin cambios. Reutiliza el entorno, espera mi elección de perfil y verifica host e identidad sin iniciar una historia."

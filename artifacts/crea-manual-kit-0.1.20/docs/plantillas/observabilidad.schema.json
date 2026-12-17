@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observabilidad HU Crea",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "corte_sha256", "identificacion", "ejecucion", "totales", "desgloses", "rendimiento", "modelo", "cuota_5h", "costos", "estabilidad", "intervencion_humana", "productividad", "calidad", "trazabilidad", "calidad_medicion"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "corte_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "identificacion": {
+      "type": "object",
+      "required": ["cambio", "hu", "proyecto", "desarrollador", "version_harness"],
+      "additionalProperties": false,
+      "properties": {
+        "cambio": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"},
+        "hu": {"type": ["string", "null"]},
+        "proyecto": {"type": ["string", "null"]},
+        "desarrollador": {"type": ["string", "null"]},
+        "version_harness": {"type": ["string", "null"]}
+      }
+    },
+    "ejecucion": {
+      "type": "object", "required": ["id", "cliente", "sesiones", "inicio_utc", "fin_utc", "intervalo_captura_ms"],
+      "properties": {"sesiones": {"type": "array", "uniqueItems": true}, "intervalo_captura_ms": {"$ref": "#/$defs/measurement"}}
+    },
+    "totales": {"$ref": "#/$defs/aggregate"},
+    "desgloses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["por_fase", "por_agente", "cruce"],
+      "properties": {
+        "por_fase": {"type": "array", "items": {"$ref": "#/$defs/aggregate"}},
+        "por_agente": {"type": "array", "items": {"$ref": "#/$defs/aggregate"}},
+        "cruce": {"type": "array", "items": {"$ref": "#/$defs/aggregate"}}
+      }
+    },
+    "rendimiento": {"type": "object"},
+    "modelo": {"type": "object"},
+    "cuota_5h": {"type": "object"},
+    "costos": {"type": "object"},
+    "estabilidad": {"type": "object"},
+    "intervencion_humana": {"type": "object"},
+    "productividad": {"type": "object"},
+    "calidad": {"type": "object"},
+    "trazabilidad": {"type": "object"},
+    "calidad_medicion": {
+      "type": "object",
+      "required": ["estado_captura", "eventos_observados", "eventos_ambiguos_excluidos", "registros_ilegibles", "cobertura_global", "informativa"],
+      "properties": {
+        "estado_captura": {"enum": ["desactivada", "sin_vinculo", "sin_eventos", "sin_consumo", "parcial", "observada"]},
+        "eventos_observados": {"type": "integer", "minimum": 0},
+        "informativa": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "measurement": {"type": ["integer", "null"], "minimum": 0},
+    "aggregate": {
+      "type": "object",
+      "required": ["tokens", "cobertura_tokens", "intentos", "duracion_intentos_ms", "intentos_con_duracion", "cuota_5h_consumida_pp"],
+      "properties": {
+        "tokens": {
+          "type": "object",
+          "required": ["input_tokens", "cached_input_tokens", "cache_write_input_tokens", "output_tokens", "reasoning_output_tokens", "total_tokens"],
+          "additionalProperties": {"$ref": "#/$defs/measurement"}
+        },
+        "cobertura_tokens": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "intentos": {"type": "integer", "minimum": 0},
+        "intentos_con_duracion": {"type": "integer", "minimum": 0},
+        "duracion_intentos_ms": {"$ref": "#/$defs/measurement"},
+        "cuota_5h_consumida_pp": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "version": "0.1.20",
+  "roles": 4,
+  "skills": 40,
+  "schemas": 12,
+  "instances": 6,
+  "local_links": 38,
+  "manifest_files": 537,
+  "setup_complete": false,
+  "business_tests_executed": false,
+  "native_agents_executed": false,
+  "context_management_enabled": false,
+  "context_pending": [],
+  "databricks_bundle": {
+    "revision": "7a4e1a9cb745f8bede84dd22199b8d72c51e863d",
+    "skills": 28,
+    "locked_files": 321,
+    "native_hooks_observed": false
+  },
+  "zip_sha256": "232761375ebeecf22054c94b9c46cd4d9efd28ae222a78893d518e13dd17df41",
+  "zip_entries": 538,
+  "tree_zip_equivalent": true,
+  "baseline_files_verified": 492,
+  "runtime": "not_run",
+  "native_hooks": "not_run"
+}

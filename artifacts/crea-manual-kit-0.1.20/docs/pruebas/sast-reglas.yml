@@ -1,0 +1,22 @@
+rules:
+  - id: medallion-credential-literal
+    languages: [python]
+    severity: WARNING
+    message: Revisar el valor literal en el campo de autenticación.
+    patterns:
+      - pattern-either:
+          - pattern: password = $VALUE
+          - pattern: api_token = $VALUE
+      - metavariable-regex:
+          metavariable: $VALUE
+          regex: "^[\"'][^\"']+[\"']$"
+
+  - id: medallion-sensitive-value-in-log
+    languages: [python]
+    severity: WARNING
+    message: Revisar el identificador sensible enviado directamente al log.
+    pattern-either:
+      - pattern: logging.info(..., password, ...)
+      - pattern: logging.info(..., access_token, ...)
+      - pattern: logger.info(..., password, ...)
+      - pattern: logger.info(..., access_token, ...)

@@ -56,3 +56,7 @@ openspec/specs/manual-kit-distribution/spec.md -text whitespace=cr-at-eol
 openspec/specs/manual-phase-contracts/spec.md -text whitespace=cr-at-eol
 openspec/specs/project-context-lifecycle/spec.md -text whitespace=cr-at-eol
 openspec/specs/project-testing-lifecycle/spec.md -text whitespace=cr-at-eol
+
+# Preserve the portable kit bytes and its checksum on all platforms.
+artifacts/crea-manual-kit-0.1.20/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+artifacts/crea-manual-kit-0.1.20.zip* -text

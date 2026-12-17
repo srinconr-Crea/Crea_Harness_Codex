@@ -1,0 +1,7 @@
+schema: spec-driven
+context: |
+  Lee docs/proyecto.json y docs/contexto-proyecto.md. Aplica solo las capas y capacidades elegidas.
+  Escribe en español y conserva los encabezados OpenSpec y SHALL/MUST.
+  Separa implementación, pruebas locales, revisión y operaciones que requieren autorización.
+  No supongas nombres, acceso remoto ni despliegue.
+  Consulta docs/prompts-desarrollador.md para las solicitudes habituales.

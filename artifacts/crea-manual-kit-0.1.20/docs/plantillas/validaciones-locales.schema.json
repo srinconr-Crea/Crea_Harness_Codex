@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Matriz de validaciones locales MEDALLION",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "controls"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": ["1.0", "1.1"]
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "required": [
+        "control",
+        "criterion_id",
+        "method",
+        "paths",
+        "expected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "path",
+              "section"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "control": {
+          "enum": [
+            "estructura_tipos",
+            "nomenclatura",
+            "normalizacion",
+            "buenas_practicas",
+            "sintaxis_calidad",
+            "modularidad_estilo",
+            "transformacion",
+            "errores_excepciones",
+            "parametrizacion",
+            "arquitectura"
+          ]
+        },
+        "criterion_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "method": {
+          "enum": [
+            "check",
+            "review",
+            "not_applicable"
+          ]
+        },
+        "paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "expected": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "quality_id": {
+          "type": "string",
+          "pattern": "^QA-[0-9]+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "properties": {
+              "paths": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

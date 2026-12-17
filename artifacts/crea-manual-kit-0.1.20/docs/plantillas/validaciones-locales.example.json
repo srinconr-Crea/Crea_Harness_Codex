@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "controls": [
+    {
+      "control": "estructura_tipos",
+      "criterion_id": "MEDALLION-UNIT-estructura",
+      "method": "check",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "Columnas, tipos y nulabilidad coinciden con el contrato sintético."
+    },
+    {
+      "control": "nomenclatura",
+      "criterion_id": "NOMBRES",
+      "method": "review",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "Rutas, tablas y columnas respetan la nomenclatura del proyecto."
+    },
+    {
+      "control": "normalizacion",
+      "criterion_id": "MEDALLION-UNIT-normalizacion",
+      "method": "check",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "El resultado coincide con los valores esperados del fixture."
+    },
+    {
+      "control": "buenas_practicas",
+      "criterion_id": "PRACTICAS",
+      "method": "review",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "El diff respeta la escritura explícita y las dependencias aprobadas."
+    },
+    {
+      "control": "sintaxis_calidad",
+      "criterion_id": "MEDALLION-NOTEBOOK-STATIC",
+      "method": "check",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "Las fuentes Python y la configuración pueden analizarse localmente."
+    },
+    {
+      "control": "modularidad_estilo",
+      "criterion_id": "MODULOS",
+      "method": "review",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "Los módulos propios respetan ubicación, límite y consumidores aprobados."
+    },
+    {
+      "control": "transformacion",
+      "criterion_id": "MEDALLION-UNIT-transformacion",
+      "method": "check",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "La salida se ajusta a las reglas aprobadas con entradas normales o límite."
+    },
+    {
+      "control": "errores_excepciones",
+      "criterion_id": "MEDALLION-UNIT-errores",
+      "method": "check",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "El fallo sintético se propaga sin confirmar escritura ni avance."
+    },
+    {
+      "control": "parametrizacion",
+      "criterion_id": "MEDALLION-UNIT-parametros",
+      "method": "check",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "Los parámetros válidos resuelven los destinos esperados y los inválidos se rechazan."
+    },
+    {
+      "control": "arquitectura",
+      "criterion_id": "ARQUITECTURA",
+      "method": "review",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/gold/40_gold_fct_ejemplo_trv_nb.py"
+      ],
+      "expected": "Las rutas dinámicas del orquestador corresponden al inventario aprobado."
+    },
+    {
+      "control": "sintaxis_calidad",
+      "criterion_id": "MEDALLION-SQL-STATIC",
+      "method": "check",
+      "paths": [
+        "notebooks_databricks/business_layer/bi_ejemplo/shared/ddl.py"
+      ],
+      "expected": "El SQL literal se analiza en el dialecto Databricks.",
+      "quality_id": "QA-01"
+    }
+  ]
+}

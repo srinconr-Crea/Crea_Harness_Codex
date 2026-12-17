@@ -1,0 +1,4 @@
+# Dependencias de la preparación local del harness. El resultado de SAST es informativo.
+semgrep==1.141.0
+# Versión comprobada con el entry point de esta distribución de Semgrep en Windows.
+pydantic==2.12.5

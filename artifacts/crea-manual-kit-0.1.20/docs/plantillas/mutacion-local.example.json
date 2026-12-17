@@ -1,0 +1,19 @@
+{
+  "files": [
+    "notebooks_databricks/business_layer/bi_ejemplo/silver_raw/30_silver_raw_ejemplo_trv_nb.py",
+    "tests/hu/ejemplo/test_regla.py",
+    "tests/hu/ejemplo/fixtures/limites.json"
+  ],
+  "mutants": [
+    {
+      "id": "limite-inclusivo",
+      "path": "notebooks_databricks/business_layer/bi_ejemplo/silver_raw/30_silver_raw_ejemplo_trv_nb.py",
+      "criterion": "MEDALLION-UNIT-LIMITE",
+      "before": "valor >= 3",
+      "after": "valor > 3",
+      "public_change": "Hace exclusivo el límite inferior que debe aceptarse.",
+      "nodeid": "tests/hu/ejemplo/test_regla.py::test_limite_inclusivo",
+      "expected_failure": "El límite inferior debe ser inclusivo"
+    }
+  ]
+}

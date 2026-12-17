@@ -1,4 +1,12 @@
-# Crea Harness Codex MVP — candidato portable 0.1.9
+# Crea Harness Codex MVP — kit portable 0.1.20
+
+La versión para proyectos Databricks se distribuye sin credenciales, cliente ni política de pruebas aprobada.
+Descarga el [ZIP](artifacts/crea-manual-kit-0.1.20.zip), verifica su [SHA-256](artifacts/crea-manual-kit-0.1.20.zip.sha256)
+y sigue la [guía de instalación y actualización](artifacts/crea-manual-kit-0.1.20/LEEME-CREA.md).
+
+- [Flujo de desarrollo](artifacts/crea-manual-kit-0.1.20/docs/flujo-desarrollo.md) y [configuración del perfil medallón](artifacts/crea-manual-kit-0.1.20/docs/perfil-medallon.md).
+- [Observabilidad local](artifacts/crea-manual-kit-0.1.20/docs/observabilidad.md), [pruebas y diagnósticos](artifacts/crea-manual-kit-0.1.20/docs/pruebas/README.md).
+- [Generación y verificación de la distribución](docs/kit-0.1.20.md).
 
 ## Candidato local 0.1.9 — trabajo de equipo
 

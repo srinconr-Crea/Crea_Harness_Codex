@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "medallion-testing",
+  "version": "0.2.7",
+  "setup_complete": false,
+  "checks": [
+    {
+      "id": "kit-structure",
+      "kind": "pytest",
+      "environment": "local",
+      "effect": "local_execution",
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/crea/run_pytest.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/crea/test_kit_validation.py::KitValidationTests::test_nested_registered_skill_is_valid_and_unknown_required_check_is_rejected",
+        "tests/crea/test_kit_validation.py::KitValidationTests::test_duplicate_or_escaping_registered_skill_is_rejected",
+        "tests/crea/test_kit_validation.py::KitValidationTests::test_legacy_command_list_is_rejected_instead_of_executed",
+        "--junitxml={junit_path}",
+        "--crea-inventory={inventory_path}"
+      ],
+      "configured": true,
+      "timeout_seconds": 120,
+      "inputs": [
+        ".agents/**",
+        ".codex/**",
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "docs/buenas-practicas/**",
+        "docs/constituciones/**",
+        "docs/contexto-proyecto.md",
+        "docs/entrega-git.md",
+        "docs/plantillas/**",
+        "docs/proyecto*.json",
+        "docs/pruebas/*.json",
+        "kit-*.json",
+        "openspec/config.yaml",
+        "requirements-validation.txt",
+        "resources/**",
+        "scripts/crea/**",
+        "tests/crea/**",
+        "docs/flujo-desarrollo.md",
+        "docs/pruebas/sast-reglas.yml",
+        "requirements-sast-local.txt"
+      ],
+      "criteria": [
+        "SETUP-STRUCTURE"
+      ],
+      "min_tests": 3,
+      "required_assertions": [
+        "structure.valid",
+        "skills.safe",
+        "commands.safe"
+      ],
+      "reuse_seconds": 0
+    },
+    {
+      "id": "kit-regression",
+      "kind": "pytest",
+      "environment": "local",
+      "effect": "local_execution",
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/crea/run_pytest.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/crea/test_contract.py::ContractTests::test_unknown_file_blocks_instead_of_model_guess",
+        "tests/crea/test_contract.py::ContractTests::test_zero_tests_cannot_pass",
+        "tests/crea/test_contract.py::ContractTests::test_evidence_tampering_is_detected",
+        "tests/crea/test_contract.py::ContractTests::test_rename_checks_old_and_new_routes",
+        "tests/crea/test_contract.py::ContractTests::test_required_criterion_without_check_blocks",
+        "tests/crea/test_medallion_architecture.py",
+        "tests/crea/test_medallion_setup_closure.py",
+        "tests/crea/test_transiciones.py::TransferTests::test_snapshot_pair_and_single_transfer",
+        "tests/crea/test_observabilidad.py::test_hooks_disabled_still_generates_both_reports",
+        "tests/crea/test_observabilidad.py::test_windows_preview_and_owned_reversal_preserve_other_hooks",
+        "tests/crea/test_observabilidad.py::test_interleaved_attempt_preserves_its_original_phase",
+        "tests/crea/test_observabilidad.py::test_duplicate_conflict_retry_and_cancellation",
+        "tests/crea/test_observabilidad.py::test_parallel_events_and_cross_story_sessions",
+        "tests/crea/test_observabilidad.py::test_quota_and_cost_require_attributable_evidence",
+        "tests/crea/test_observabilidad.py::test_closing_report_reuses_verified_candidate_and_protects_approved_bytes",
+        "tests/crea/test_medallion_product_static.py::test_medallion_sql_parser_checks_declared_syntax_offline",
+        "tests/crea/test_revision_local.py::test_sast_reports_only_safe_fields_and_separates_errors",
+        "tests/crea/test_revision_local.py::test_mutation_real_baseline_kills_only_the_expected_assertion_and_preserves_source",
+        "tests/crea/test_revision_local.py::test_mutation_rejects_undeclared_node_and_dependencies",
+        "tests/crea/test_revision_local.py::test_sast_unavailable_is_informative",
+        "tests/crea/test_observabilidad.py::test_workflow_capture_defaults_on_and_explicit_opt_out_applies_to_events",
+        "tests/crea/test_observabilidad.py::test_workflow_migrates_a_legacy_false_from_the_resume_time",
+        "tests/crea/test_medallion_product_static.py::test_hu_product_scope_excludes_unrelated_and_includes_job_and_declared_dependency",
+        "tests/crea/test_medallion_product_static.py::test_scoped_runner_ignores_an_unrelated_invalid_notebook",
+        "--junitxml={junit_path}",
+        "--crea-inventory={inventory_path}"
+      ],
+      "configured": true,
+      "timeout_seconds": 120,
+      "inputs": [
+        ".agents/**",
+        ".codex/**",
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "docs/buenas-practicas/**",
+        "docs/constituciones/**",
+        "docs/contexto-proyecto.md",
+        "docs/entrega-git.md",
+        "docs/plantillas/**",
+        "docs/proyecto*.json",
+        "docs/pruebas/*.json",
+        "kit-*.json",
+        "openspec/config.yaml",
+        "requirements-validation.txt",
+        "resources/**",
+        "scripts/crea/**",
+        "tests/crea/**",
+        "docs/flujo-desarrollo.md",
+        "docs/pruebas/sast-reglas.yml",
+        "requirements-sast-local.txt"
+      ],
+      "criteria": [
+        "SETUP-ADAPTERS"
+      ],
+      "min_tests": 13,
+      "required_assertions": [
+        "unknown.blocks",
+        "zero.blocks",
+        "evidence.integrity",
+        "excluded.rename",
+        "criterion.blocks",
+        "medallion.architecture",
+        "medallion.quality",
+        "medallion.local_policy",
+        "medallion.advisory",
+        "medallion.sql.parser",
+        "obs.capture",
+        "obs.attribution",
+        "obs.latency",
+        "obs.finance",
+        "obs.reports",
+        "handoff.transfer"
+      ],
+      "reuse_seconds": 0
+    },
+    {
+      "id": "medallion-notebook-static",
+      "kind": "pytest",
+      "environment": "local",
+      "effect": "local_execution",
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/crea/run_pytest.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/crea/test_medallion_product_static.py::test_notebook_sources_and_config",
+        "--junitxml={junit_path}",
+        "--crea-inventory={inventory_path}"
+      ],
+      "configured": true,
+      "timeout_seconds": 120,
+      "inputs": [
+        "tests/crea/test_medallion_product_static.py",
+        "scripts/crea/run_pytest.py",
+        "requirements-validation.txt"
+      ],
+      "criteria": [
+        "MEDALLION-NOTEBOOK-STATIC"
+      ],
+      "min_tests": 1,
+      "required_assertions": [
+        "medallion.notebook.static"
+      ],
+      "reuse_seconds": 0
+    },
+    {
+      "id": "medallion-job-json",
+      "kind": "pytest",
+      "environment": "local",
+      "effect": "local_execution",
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/crea/run_pytest.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/crea/test_medallion_product_static.py::test_job_json_documents",
+        "tests/crea/test_medallion_product_static.py::test_silver_job_targets_are_orchestrators",
+        "--junitxml={junit_path}",
+        "--crea-inventory={inventory_path}"
+      ],
+      "configured": true,
+      "timeout_seconds": 120,
+      "inputs": [
+        "tests/crea/test_medallion_product_static.py",
+        "scripts/crea/run_pytest.py",
+        "requirements-validation.txt",
+        "scripts/crea/testing/medallion.py"
+      ],
+      "criteria": [
+        "MEDALLION-JOB-JSON"
+      ],
+      "min_tests": 2,
+      "required_assertions": [
+        "medallion.job.json",
+        "medallion.job.orchestration"
+      ],
+      "reuse_seconds": 0
+    },
+    {
+      "id": "medallion-sql-static",
+      "kind": "pytest",
+      "environment": "local",
+      "effect": "local_execution",
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/crea/run_pytest.py",
+        "-rP",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/crea/test_medallion_product_static.py::test_product_sql_syntax",
+        "--junitxml={junit_path}",
+        "--crea-inventory={inventory_path}"
+      ],
+      "configured": true,
+      "timeout_seconds": 120,
+      "inputs": [
+        "tests/crea/test_medallion_product_static.py",
+        "scripts/crea/run_pytest.py",
+        "requirements-validation.txt",
+        "scripts/crea/testing/medallion_sql.py"
+      ],
+      "criteria": [
+        "MEDALLION-SQL-STATIC"
+      ],
+      "min_tests": 1,
+      "required_assertions": [
+        "medallion.sql.static"
+      ],
+      "reuse_seconds": 0
+    },
+    {
+      "id": "kit-preparacion-setup",
+      "kind": "pytest",
+      "environment": "local",
+      "effect": "local_execution",
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/crea/run_pytest.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/crea/test_preparacion_setup.py::test_bound_python_is_selected_first",
+        "tests/crea/test_preparacion_setup.py::test_ambiguous_candidates_require_user_path",
+        "tests/crea/test_preparacion_setup.py::test_hook_review_preserves_foreign_and_rejects_concurrent_change",
+        "tests/crea/test_preparacion_setup.py::test_comment_requires_explicit_request_and_does_not_retry_ambiguous",
+        "tests/crea/test_preparacion_setup.py::test_workflow_reuses_run_and_records_missing_session",
+        "tests/crea/test_preparacion_setup.py::test_hook_apply_is_idempotent_and_keeps_existing_hook",
+        "tests/crea/test_preparacion_setup.py::test_hook_labels_alone_do_not_prove_equivalent_configuration",
+        "tests/crea/test_preparacion_setup.py::test_comment_response_accepts_comment_id_and_verifies_identity",
+        "tests/crea/test_preparacion_setup.py::test_incompatible_versions_report_exact_expected_and_actual",
+        "tests/crea/test_preparacion_setup.py::test_workflow_binds_new_sessions_idempotently",
+        "tests/crea/test_preparacion_setup.py::test_python_too_old_is_reported_before_install",
+        "tests/crea/test_preparacion_setup.py::test_azure_rejects_wrong_project_identity",
+        "tests/crea/test_preparacion_setup.py::test_azure_pagination_returns_partial_on_failed_second_page",
+        "tests/crea/test_preparacion_setup.py::test_azure_read_reuses_verified_scope_on_cli_error",
+        "tests/crea/test_preparacion_setup.py::test_hooks_use_the_repository_binding_when_invoked_by_another_python",
+        "--junitxml={junit_path}",
+        "--crea-inventory={inventory_path}"
+      ],
+      "configured": true,
+      "timeout_seconds": 120,
+      "inputs": [
+        "tests/crea/test_preparacion_setup.py",
+        "scripts/crea/preparar-desarrollador.py",
+        "scripts/crea/observabilidad.py",
+        "scripts/crea/integrations/observability.py",
+        "scripts/crea/integrations/azure_devops_context.py",
+        "scripts/crea/run_pytest.py",
+        "scripts/crea/entorno_local.py",
+        "scripts/crea/aitools_hooks.py",
+        "requirements-validation.txt"
+      ],
+      "criteria": [
+        "SETUP-PREPARACION"
+      ],
+      "min_tests": 15,
+      "required_assertions": [
+        "setup.environment",
+        "setup.hooks",
+        "setup.workflow",
+        "setup.azure"
+      ],
+      "reuse_seconds": 0
+    }
+  ],
+  "rules": [
+    {
+      "id": "setup-assets",
+      "paths": [
+        ".agents/**",
+        ".codex/**",
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "docs/buenas-practicas/**",
+        "docs/constituciones/**",
+        "docs/NEUTRALIDAD.json",
+        "docs/VALIDACION-KIT.md",
+        "docs/azure-devops-cli.md",
+        "docs/catalogo-skills.md",
+        "docs/compatibilidad.md",
+        "docs/composicion-kit.md",
+        "docs/configuracion-manual.md",
+        "docs/databricks-hooks.md",
+        "docs/entorno-local.schema.json",
+        "docs/equipo.md",
+        "docs/extensiones.md",
+        "docs/observabilidad.md",
+        "docs/fuentes.json",
+        "docs/kit-composition.schema.json",
+        "docs/licencias/**",
+        "docs/preparar-desarrollador.md",
+        "docs/pruebas/*.md",
+        "docs/skills-procedencia.json",
+        "docs/contexto-proyecto.md",
+        "docs/entrega-git.md",
+        "docs/plantillas/**",
+        "docs/proyecto*.json",
+        "docs/pruebas/*.json",
+        "kit-*.json",
+        "openspec/config.yaml",
+        "requirements-validation.txt",
+        "resources/**",
+        "scripts/crea/**",
+        "tests/crea/**",
+        "docs/flujo-desarrollo.md",
+        "docs/pruebas/sast-reglas.yml",
+        "requirements-sast-local.txt"
+      ],
+      "checks": [
+        "kit-structure",
+        "kit-regression"
+      ],
+      "reason": "Estructura y regresión de los contratos Crea en el checkout."
+    },
+    {
+      "id": "medallion-notebook-static",
+      "paths": [
+        "notebooks_databricks/business_layer/*.py",
+        "notebooks_databricks/business_layer/*.ipynb",
+        "notebooks_databricks/business_layer/*.yml",
+        "notebooks_databricks/business_layer/*.yaml",
+        "notebooks_databricks/business_layer/*.json",
+        "notebooks_databricks/business_layer/*.toml"
+      ],
+      "checks": [
+        "medallion-notebook-static",
+        "medallion-job-json"
+      ],
+      "reason": "Sintaxis Python, documentos de notebooks y configuración YAML, JSON y TOML. Comprueba también jobs con referencias a los notebooks de la HU."
+    },
+    {
+      "id": "medallion-job-json",
+      "paths": [
+        "jobs_databricks/*.json"
+      ],
+      "checks": [
+        "medallion-job-json"
+      ],
+      "reason": "JSON de jobs, nombre y referencias locales a orquestadores Silver."
+    },
+    {
+      "id": "medallion-artefactos-revision",
+      "paths": [
+        "README.md",
+        "openspec/changes/**",
+        "openspec/specs/**",
+        "docs/hu/**"
+      ],
+      "checks": [],
+      "reason": "README se revisa en el diff. OpenSpec, handoffs y evidencia de HU tienen verificaciones propias."
+    },
+    {
+      "id": "medallion-sql-static",
+      "paths": [
+        "notebooks_databricks/business_layer/*.sql",
+        "notebooks_databricks/business_layer/*.py",
+        "notebooks_databricks/business_layer/*.ipynb",
+        "notebooks_databricks/business_layer/*.yml",
+        "notebooks_databricks/business_layer/*.yaml"
+      ],
+      "checks": [
+        "medallion-sql-static"
+      ],
+      "reason": "SQL literal de producto. Para SQL en Python y notebooks, seleccionar además por criterio aplicable."
+    },
+    {
+      "id": "kit-preparacion-setup-unit",
+      "paths": [
+        "tests/crea/test_preparacion_setup.py",
+        "scripts/crea/preparar-desarrollador.py",
+        "scripts/crea/observabilidad.py",
+        "scripts/crea/integrations/observability.py",
+        "scripts/crea/integrations/azure_devops_context.py"
+      ],
+      "checks": [
+        "kit-preparacion-setup"
+      ],
+      "reason": "Unitarios sintéticos para selección, hooks, correlación y contexto Azure del setup."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "python_executable": null,
+  "reviewed_policy_digest": null,
+  "max_evidence_age_seconds": 3600,
+  "outputs": [],
+  "checks": {
+    "kit-structure": {
+      "junit_path": "{junit_path}",
+      "assertion_tests": {
+        "structure.valid": [
+          "tests.crea.test_kit_validation.KitValidationTests::test_nested_registered_skill_is_valid_and_unknown_required_check_is_rejected"
+        ],
+        "skills.safe": [
+          "tests.crea.test_kit_validation.KitValidationTests::test_duplicate_or_escaping_registered_skill_is_rejected"
+        ],
+        "commands.safe": [
+          "tests.crea.test_kit_validation.KitValidationTests::test_legacy_command_list_is_rejected_instead_of_executed"
+        ]
+      },
+      "coverage_path": null,
+      "coverage_files": [],
+      "coverage_minimum": null
+    },
+    "kit-regression": {
+      "junit_path": "{junit_path}",
+      "assertion_tests": {
+        "unknown.blocks": [
+          "tests.crea.test_contract.ContractTests::test_unknown_file_blocks_instead_of_model_guess"
+        ],
+        "zero.blocks": [
+          "tests.crea.test_contract.ContractTests::test_zero_tests_cannot_pass"
+        ],
+        "evidence.integrity": [
+          "tests.crea.test_contract.ContractTests::test_evidence_tampering_is_detected"
+        ],
+        "excluded.rename": [
+          "tests.crea.test_contract.ContractTests::test_rename_checks_old_and_new_routes"
+        ],
+        "criterion.blocks": [
+          "tests.crea.test_contract.ContractTests::test_required_criterion_without_check_blocks"
+        ],
+        "medallion.architecture": [
+          "tests.crea.test_medallion_architecture::test_silver_plan_rejects_business_in_raw_and_missing_approved_paths",
+          "tests.crea.test_medallion_architecture::test_silver_job_cannot_call_a_transform_directly",
+          "tests.crea.test_medallion_architecture::test_gold_and_shared_require_an_inventory",
+          "tests.crea.test_medallion_architecture::test_required_matrix_criteria_cannot_disappear_from_the_plan"
+        ],
+        "medallion.quality": [
+          "tests.crea.test_medallion_architecture::test_quality_handoff_rejects_placeholder_and_accepts_pending_human_validation"
+        ],
+        "medallion.local_policy": [
+          "tests.crea.test_medallion_architecture::test_medallion_runner_rejects_remote_catalog_before_execution"
+        ],
+        "medallion.advisory": [
+          "tests.crea.test_revision_local::test_sast_reports_only_safe_fields_and_separates_errors",
+          "tests.crea.test_revision_local::test_mutation_real_baseline_kills_only_the_expected_assertion_and_preserves_source",
+          "tests.crea.test_revision_local::test_mutation_rejects_undeclared_node_and_dependencies",
+          "tests.crea.test_revision_local::test_sast_unavailable_is_informative"
+        ],
+        "medallion.sql.parser": [
+          "tests.crea.test_medallion_product_static::test_medallion_sql_parser_checks_declared_syntax_offline"
+        ],
+        "obs.capture": [
+          "tests.crea.test_observabilidad::test_windows_preview_and_owned_reversal_preserve_other_hooks",
+          "tests.crea.test_observabilidad::test_parallel_events_and_cross_story_sessions"
+        ],
+        "obs.attribution": [
+          "tests.crea.test_observabilidad::test_interleaved_attempt_preserves_its_original_phase"
+        ],
+        "obs.latency": [
+          "tests.crea.test_observabilidad::test_duplicate_conflict_retry_and_cancellation"
+        ],
+        "obs.finance": [
+          "tests.crea.test_observabilidad::test_quota_and_cost_require_attributable_evidence"
+        ],
+        "handoff.transfer": [
+          "tests.crea.test_transiciones.TransferTests::test_snapshot_pair_and_single_transfer",
+          "tests.crea.test_medallion_setup_closure::test_planning_preview_separates_future_inputs_from_execution",
+          "tests.crea.test_medallion_setup_closure::test_planning_preview_does_not_hide_an_unclassified_path"
+        ],
+        "obs.reports": [
+          "tests.crea.test_observabilidad::test_hooks_disabled_still_generates_both_reports",
+          "tests.crea.test_observabilidad::test_closing_report_reuses_verified_candidate_and_protects_approved_bytes"
+        ]
+      },
+      "coverage_path": null,
+      "coverage_files": [],
+      "coverage_minimum": null
+    },
+    "medallion-notebook-static": {
+      "junit_path": "{junit_path}",
+      "assertion_tests": {
+        "medallion.notebook.static": [
+          "tests.crea.test_medallion_product_static::test_notebook_sources_and_config"
+        ]
+      },
+      "coverage_path": null,
+      "coverage_files": [],
+      "coverage_minimum": null
+    },
+    "medallion-job-json": {
+      "junit_path": "{junit_path}",
+      "assertion_tests": {
+        "medallion.job.json": [
+          "tests.crea.test_medallion_product_static::test_job_json_documents"
+        ],
+        "medallion.job.orchestration": [
+          "tests.crea.test_medallion_product_static::test_silver_job_targets_are_orchestrators"
+        ]
+      },
+      "coverage_path": null,
+      "coverage_files": [],
+      "coverage_minimum": null
+    },
+    "medallion-sql-static": {
+      "junit_path": "{junit_path}",
+      "assertion_tests": {
+        "medallion.sql.static": [
+          "tests.crea.test_medallion_product_static::test_product_sql_syntax"
+        ]
+      },
+      "coverage_path": null,
+      "coverage_files": [],
+      "coverage_minimum": null
+    },
+    "kit-preparacion-setup": {
+      "junit_path": "{junit_path}",
+      "assertion_tests": {
+        "setup.environment": [
+          "tests.crea.test_preparacion_setup::test_bound_python_is_selected_first",
+          "tests.crea.test_preparacion_setup::test_ambiguous_candidates_require_user_path",
+          "tests.crea.test_preparacion_setup::test_incompatible_versions_report_exact_expected_and_actual",
+          "tests.crea.test_preparacion_setup::test_python_too_old_is_reported_before_install"
+        ],
+        "setup.hooks": [
+          "tests.crea.test_preparacion_setup::test_hook_review_preserves_foreign_and_rejects_concurrent_change",
+          "tests.crea.test_preparacion_setup::test_hook_apply_is_idempotent_and_keeps_existing_hook",
+          "tests.crea.test_preparacion_setup::test_hook_labels_alone_do_not_prove_equivalent_configuration",
+          "tests.crea.test_preparacion_setup::test_hooks_use_the_repository_binding_when_invoked_by_another_python"
+        ],
+        "setup.workflow": [
+          "tests.crea.test_preparacion_setup::test_workflow_reuses_run_and_records_missing_session",
+          "tests.crea.test_preparacion_setup::test_workflow_binds_new_sessions_idempotently"
+        ],
+        "setup.azure": [
+          "tests.crea.test_preparacion_setup::test_comment_requires_explicit_request_and_does_not_retry_ambiguous",
+          "tests.crea.test_preparacion_setup::test_comment_response_accepts_comment_id_and_verifies_identity",
+          "tests.crea.test_preparacion_setup::test_azure_rejects_wrong_project_identity",
+          "tests.crea.test_preparacion_setup::test_azure_pagination_returns_partial_on_failed_second_page",
+          "tests.crea.test_preparacion_setup::test_azure_read_reuses_verified_scope_on_cli_error"
+        ]
+      },
+      "coverage_path": null,
+      "coverage_files": [],
+      "coverage_minimum": null
+    }
+  },
+  "local_environment_path": ".crea/local.json",
+  "attempt_templates": {
+    "schema_version": "1.0",
+    "evidence_dir": "docs/hu/{change}/pruebas/attempt-{attempt}",
+    "junit_path": "{evidence_dir}/junit-{check_id}.xml",
+    "inventory_path": "{evidence_dir}/inventory-{check_id}.json",
+    "coverage_path": null
+  }
+}
